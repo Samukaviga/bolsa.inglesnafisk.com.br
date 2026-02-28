@@ -12,13 +12,13 @@
     <Input v-model="registerForm.date_of_birth" type="tel" placeholder="Data de nascimento" required
       v-mask="'##/##/####'" aria-label="Data de nascimento" :error="errors.date_of_birth" />
 
-    <Select v-model="registerForm.course_1" :placeholder="'Curso - Opção 1'" required :options="courseOptions"
+    <Select v-model="registerForm.course_1" placeholder="Curso - Opção 1" required :options="filteredCourseOptions1"
       :error="errors.course_1 || ''" />
 
-    <Select v-model="registerForm.course_2" :placeholder="'Curso - Opção 2'" required :options="courseOptions"
+    <Select v-model="registerForm.course_2" placeholder="Curso - Opção 2" required :options="filteredCourseOptions2"
       :error="errors.course_2 || ''" />
 
-    <Select v-model="registerForm.course_3" :placeholder="'Curso - Opção 3'" required :options="courseOptions"
+    <Select v-model="registerForm.course_3" placeholder="Curso - Opção 3" required :options="filteredCourseOptions3"
       :error="errors.course_3 || ''" />
 
     <Select v-model="registerForm.city" placeholder="Selecione uma Cidade *" required aria-label="Cidade"
@@ -86,6 +86,32 @@ const availableGroupedOptions = (index: number) => {
         }))
   }));
 }; */
+
+const filteredCourseOptions1 = computed(() => {
+  return courseOptions.filter(
+    (course: string) =>
+      course !== registerForm.course_2 &&
+      course !== registerForm.course_3
+  );
+});
+
+const filteredCourseOptions2 = computed(() => {
+  return courseOptions.filter(
+    (course: string) =>
+      course !== registerForm.course_1 &&
+      course !== registerForm.course_3
+  );
+});
+
+const filteredCourseOptions3 = computed(() => {
+  return courseOptions.filter(
+    (course: string) =>
+      course !== registerForm.course_1 &&
+      course !== registerForm.course_2
+  );
+});
+
+
 
 const registerForm = reactive<RegisterForm>({
   name: '',
